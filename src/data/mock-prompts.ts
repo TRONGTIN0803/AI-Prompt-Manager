@@ -1,0 +1,107 @@
+import type { Prompt } from "@/types/prompt";
+
+export const mockPrompts: Prompt[] = [
+  {
+    id: "system-design-review",
+    title: "Architecture Review Copilot",
+    content:
+      "Act as a principal engineer reviewing the following architecture proposal.\n\nContext: {{context}}\nConstraints: {{constraints}}\nProposal: {{proposal}}\n\nReturn:\n1. Executive assessment\n2. Critical risks ranked by severity\n3. Scalability and security gaps\n4. Recommended evolution path\n5. Open questions before approval",
+    category: "Coding",
+    tags: ["architecture", "review", "engineering"],
+    favorite: true,
+    createdAt: "2026-04-08T10:00:00.000Z",
+    updatedAt: "2026-05-21T06:30:00.000Z",
+    lastUsedAt: "2026-05-23T14:22:00.000Z",
+    usageCount: 36,
+  },
+  {
+    id: "launch-narrative",
+    title: "Product Launch Narrative",
+    content:
+      "You are a senior product marketer. Create a concise launch narrative for {{product}} aimed at {{audience}}. Start with the broken status quo, introduce the new capability, and close with measurable outcomes. Tone: confident, clear, no hype. Include a hero headline, subheading, and three proof points.",
+    category: "Copywriting",
+    tags: ["launch", "landing-page", "positioning"],
+    favorite: true,
+    createdAt: "2026-03-19T09:00:00.000Z",
+    updatedAt: "2026-05-20T09:12:00.000Z",
+    lastUsedAt: "2026-05-22T08:10:00.000Z",
+    usageCount: 18,
+  },
+  {
+    id: "agent-workflow",
+    title: "Multi-Agent Workflow Blueprint",
+    content:
+      "Design an AI workflow for {{objective}}. Identify input data, specialized agent roles, tool access, handoff rules, approval checkpoints, failure recovery, and success metrics. Output a numbered execution plan and a compact JSON schema for orchestration.",
+    category: "AI Workflow",
+    tags: ["agents", "automation", "json"],
+    favorite: true,
+    createdAt: "2026-05-01T03:40:00.000Z",
+    updatedAt: "2026-05-23T04:20:00.000Z",
+    lastUsedAt: "2026-05-24T02:01:00.000Z",
+    usageCount: 42,
+  },
+  {
+    id: "refactor-assistant",
+    title: "Refactor Without Regression",
+    content:
+      "Analyze the supplied TypeScript module and propose a safe refactor. Preserve observable behavior and public APIs. Explain the current responsibilities, name code smells, provide revised code, and list focused tests that demonstrate no regression.",
+    category: "Coding",
+    tags: ["typescript", "refactor", "testing"],
+    favorite: false,
+    createdAt: "2026-04-27T12:00:00.000Z",
+    updatedAt: "2026-05-18T07:30:00.000Z",
+    lastUsedAt: "2026-05-23T01:42:00.000Z",
+    usageCount: 25,
+  },
+  {
+    id: "weekly-focus",
+    title: "Weekly Focus Planner",
+    content:
+      "Turn this backlog into a realistic weekly plan: {{backlog}}. Ask for missing deadlines only when necessary. Prioritize high-leverage work, reserve deep-work blocks, flag dependencies, and suggest what to defer. Present as a Monday-Friday schedule.",
+    category: "Productivity",
+    tags: ["planning", "focus", "weekly"],
+    favorite: false,
+    createdAt: "2026-04-11T04:00:00.000Z",
+    updatedAt: "2026-05-19T10:00:00.000Z",
+    lastUsedAt: "2026-05-20T02:00:00.000Z",
+    usageCount: 12,
+  },
+  {
+    id: "english-coach",
+    title: "Natural English Coach",
+    content:
+      "Improve my English message for a professional setting. Original: {{message}}. Preserve my intention, make it natural and concise, then explain three important corrections in Vietnamese. Provide one formal and one friendly alternative.",
+    category: "Learning English",
+    tags: ["communication", "vietnamese", "writing"],
+    favorite: false,
+    createdAt: "2026-02-14T03:00:00.000Z",
+    updatedAt: "2026-05-17T06:00:00.000Z",
+    lastUsedAt: "2026-05-21T13:00:00.000Z",
+    usageCount: 29,
+  },
+  {
+    id: "content-repurpose",
+    title: "Content Repurpose Studio",
+    content:
+      "Repurpose the supplied long-form content into one LinkedIn post, a five-post X thread, and a short video hook. Keep the core insight accurate, avoid generic engagement bait, and adapt rhythm to each platform. Source: {{content}}",
+    category: "Social Media",
+    tags: ["social", "repurpose", "creator"],
+    favorite: false,
+    createdAt: "2026-05-02T02:10:00.000Z",
+    updatedAt: "2026-05-16T11:00:00.000Z",
+    usageCount: 8,
+  },
+  {
+    id: "meeting-synthesis",
+    title: "Decision Meeting Synthesis",
+    content:
+      "Convert the meeting transcript into a decision record. Capture decisions, rationale, unresolved questions, owners, due dates, and risks. Separate facts from assumptions and keep action items unambiguous.\n\nTranscript: {{transcript}}",
+    category: "Productivity",
+    tags: ["meetings", "decisions", "operations"],
+    favorite: true,
+    createdAt: "2026-04-21T08:00:00.000Z",
+    updatedAt: "2026-05-22T05:12:00.000Z",
+    lastUsedAt: "2026-05-23T05:12:00.000Z",
+    usageCount: 22,
+  },
+];

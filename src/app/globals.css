@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist);
+}
+
+:root {
+  --background: #080a10;
+  --foreground: #eef1fb;
+  --card: #0d1018;
+  --muted: #141923;
+  --muted-foreground: #8a92aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #7c6dff;
+  --primary-foreground: #ffffff;
+  --accent: #42d7b5;
+  --font-geist: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 48% -12%, rgba(124, 109, 255, 0.14), transparent 34rem),
+    radial-gradient(circle at 94% 8%, rgba(66, 215, 181, 0.07), transparent 24rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist);
+}
+
+::selection {
+  background: rgba(124, 109, 255, 0.38);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242a38;
+  border-radius: 999px;
+}
+
+.glass {
+  background: rgba(13, 16, 24, 0.78);
+  backdrop-filter: blur(18px);
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.prompt-code {
+  font-family: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  line-height: 1.75;
+}
