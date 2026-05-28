@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { CopyButton } from "@/components/prompts/copy-button";
 import { EmptyState } from "@/components/prompts/empty-state";
 import { PromptEditorDialog } from "@/components/prompts/prompt-editor-dialog";
+import { PromptRunner } from "@/components/prompts/prompt-runner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatRelativeDate } from "@/lib/utils";
@@ -43,33 +44,36 @@ export default function PromptDetailPage() {
         <ArrowLeft className="size-4" /> Back to prompts
       </Link>
       <div className="grid gap-6 xl:grid-cols-[1fr_290px]">
-        <article className="overflow-hidden rounded-2xl border border-border bg-card">
-          <header className="border-b border-border p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <Badge className="mb-4 text-[#afa8ff]">{prompt.category}</Badge>
-                <h1 className="text-2xl font-semibold tracking-tight">{prompt.title}</h1>
+        <div className="space-y-6">
+          <article className="overflow-hidden rounded-2xl border border-border bg-card">
+            <header className="border-b border-border p-5 sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <Badge className="mb-4 text-[#afa8ff]">{prompt.category}</Badge>
+                  <h1 className="text-2xl font-semibold tracking-tight">{prompt.title}</h1>
+                </div>
+                <CopyButton id={prompt.id} content={prompt.content} label />
               </div>
-              <CopyButton id={prompt.id} content={prompt.content} label />
+              <div className="mt-5 flex flex-wrap gap-2">
+                {prompt.tags.map((tag) => (
+                  <Badge key={tag}>#{tag}</Badge>
+                ))}
+              </div>
+            </header>
+            <div className="p-4 sm:p-6">
+              <div className="flex items-center gap-2 border-b border-border pb-4 text-xs text-muted-foreground">
+                <span className="size-2 rounded-full bg-[#ff6359]" />
+                <span className="size-2 rounded-full bg-[#ffbf3e]" />
+                <span className="size-2 rounded-full bg-[#38ce6f]" />
+                <span className="ml-3">prompt.md</span>
+              </div>
+              <pre className="prompt-code mt-5 whitespace-pre-wrap break-words text-[13px] text-[#cfd5e8]">
+                {prompt.content}
+              </pre>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {prompt.tags.map((tag) => (
-                <Badge key={tag}>#{tag}</Badge>
-              ))}
-            </div>
-          </header>
-          <div className="p-4 sm:p-6">
-            <div className="flex items-center gap-2 border-b border-border pb-4 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full bg-[#ff6359]" />
-              <span className="size-2 rounded-full bg-[#ffbf3e]" />
-              <span className="size-2 rounded-full bg-[#38ce6f]" />
-              <span className="ml-3">prompt.md</span>
-            </div>
-            <pre className="prompt-code mt-5 whitespace-pre-wrap break-words text-[13px] text-[#cfd5e8]">
-              {prompt.content}
-            </pre>
-          </div>
-        </article>
+          </article>
+          <PromptRunner promptId={prompt.id} content={prompt.content} />
+        </div>
         <aside className="space-y-4">
           <section className="rounded-2xl border border-border bg-card p-5">
             <h2 className="mb-5 text-sm font-medium">Metadata</h2>
